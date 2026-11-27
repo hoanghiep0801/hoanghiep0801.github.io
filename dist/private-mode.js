@@ -61,7 +61,7 @@
     updateToggle(false);
     status.textContent = message;
     if (hadGallery) toggle.focus({ preventScroll: true });
-    if (saved && endSession) request('/lock', { token: saved.token, body: {}, keepalive: true }).catch(() => {});
+    if (saved?.token && endSession) request('/lock', { token: saved.token, body: {}, keepalive: true }).catch(() => {});
   }
 
   function clearGallery() {
@@ -79,10 +79,10 @@
     if (!saved || saved.checking || document.hidden) return;
     saved.checking = true;
     try {
-      await request('/session', { token: saved.token, signal: saved.controller.signal });
+      await request(saved.prefix + '/session', { token: saved.token, signal: saved.controller.signal });
       if (mode === saved && !document.hidden) document.body.classList.remove('private-mode-shield');
     } catch (error) {
-      if (mode === saved) lock(error.status === 401 ? 'Private access has ended. Enter a valid password to unlock it again.' : 'Private Mode locked because the connection was interrupted.');
+      if (mode === saved) lock([401, 403].includes(error.status) ? 'Private access has ended.' : 'Private Mode closed because the connection was interrupted.');
     } finally {
       saved.checking = false;
     }
@@ -114,7 +114,7 @@
 
   async function loadArtwork(image, target, saved, signal) {
     try {
-      const response = await request(image.url, { token: saved.token, signal });
+      const response = await request(saved.prefix + image.url, { token: saved.token, signal });
       const blob = await response.blob();
       const bitmap = await createImageBitmap(blob);
       try {
@@ -124,7 +124,7 @@
       }
     } catch (error) {
       if (signal.aborted || mode !== saved) return;
-      if (error.status === 401) lock('Private access has ended.');
+      if ([401, 403].includes(error.status)) lock('Private access has ended.');
       else if (target === artwork) caption.textContent = 'Image could not load. Select another image or reopen the project.';
     }
   }
@@ -191,14 +191,19 @@
     const [identity, listing] = await Promise.all([request('/session', { token, signal }), request('/projects', { token, signal })]);
     const [{ expiresAt, serverTime, watermark }, { projects }] = await Promise.all([identity.json(), listing.json()]);
     if (signal?.aborted || mode) return;
-    const saved = { token, watermark, controller: new AbortController() };
+    showMode(projects, { token, watermark, expiresIn: (expiresAt - serverTime) * 1000 });
+  }
+
+  function showMode(projects, { token, watermark, expiresIn }) {
+    if (mode) return;
+    const saved = { token, watermark, prefix: token ? '' : '/preview', controller: new AbortController() };
     mode = saved;
     grid.prepend(...projects.map(project => makeCard(project, saved)));
     updateToggle(true, projects.length);
-    status.textContent = projects.length === 1 ? '1 private project unlocked.' : projects.length + ' private projects unlocked.';
+    status.textContent = projects.length === 1 ? '1 private project shown.' : projects.length + ' private projects shown.';
     if (unlock.open) unlock.close();
     checkTimer = setInterval(verifyMode, 30000);
-    expirationTimer = setTimeout(() => lock('Private access has expired.'), Math.max(0, (expiresAt - serverTime) * 1000));
+    if (token) expirationTimer = setTimeout(() => lock('Private access has expired.'), Math.max(0, expiresIn));
     if (document.hidden) document.body.classList.add('private-mode-shield');
   }
 
@@ -248,7 +253,7 @@
   }
 
   toggle.hidden = false;
-  toggle.addEventListener('click', () => {
+  toggle.addEventListener('click', async () => {
     if (mode) {
       lock('Private Mode locked.', true);
       return;
@@ -260,8 +265,26 @@
       status.replaceChildren(link);
       return;
     }
-    errorMessage.textContent = '';
-    unlock.showModal();
+    toggle.disabled = true;
+    status.textContent = 'Opening Private Mode…';
+    const pending = new AbortController();
+    attempt = pending;
+    try {
+      const { projects } = await (await request('/preview/projects', { signal: pending.signal })).json();
+      if (!pending.signal.aborted) showMode(projects, { watermark: 'HOANG HIEP / PORTFOLIO' });
+    } catch (error) {
+      if (pending.signal.aborted) return;
+      if (error.status === 403 && !mode) {
+        status.textContent = '';
+        errorMessage.textContent = '';
+        unlock.showModal();
+      } else {
+        status.textContent = 'Private Mode could not load. Please try again.';
+      }
+    } finally {
+      if (attempt === pending) attempt = undefined;
+      toggle.disabled = false;
+    }
   });
 
   form.addEventListener('submit', async event => {
@@ -317,6 +340,7 @@
   window.addEventListener('pagehide', () => {
     attempt?.abort();
     if (mode) lock('');
+    else status.textContent = '';
   });
   resumeOwnerSignIn();
 })();
