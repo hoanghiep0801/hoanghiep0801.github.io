@@ -2,7 +2,8 @@
 
 (() => {
   const publicOrigin = 'https://hoanghiep0801.github.io';
-  const service = 'https://hoang-hiep-private-portfolio.hoang-hiep-private-portfolio.workers.dev/mode';
+  const service = 'https://hoang-hiep-private-portfolio.hoang-hiep-private-portfolio.workers.dev';
+  const ownerProofKey = 'privateModeOwnerVerifier';
   const get = id => document.getElementById(id);
   const grid = document.querySelector('#work .project-grid');
   const count = document.querySelector('#work .project-count');
@@ -13,6 +14,7 @@
   const form = get('private-unlock-form');
   const errorMessage = get('private-unlock-error');
   const password = get('private-password');
+  const ownerSignIn = get('private-owner-signin');
   const gallery = get('private-project');
   const artwork = get('private-project-image');
   const caption = get('private-project-caption');
@@ -26,7 +28,7 @@
     const headers = {};
     if (token) headers.Authorization = 'Bearer ' + token;
     if (body) headers['Content-Type'] = 'application/json';
-    const response = await fetch(service + path, {
+    const response = await fetch(service + '/mode' + path, {
       method: body ? 'POST' : 'GET', headers, body: body && JSON.stringify(body),
       credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', redirect: 'error', signal, keepalive,
     });
@@ -185,6 +187,66 @@
     return card;
   }
 
+  async function activateMode(token, signal) {
+    const [identity, listing] = await Promise.all([request('/session', { token, signal }), request('/projects', { token, signal })]);
+    const [{ expiresAt, serverTime, watermark }, { projects }] = await Promise.all([identity.json(), listing.json()]);
+    if (signal?.aborted || mode) return;
+    const saved = { token, watermark, controller: new AbortController() };
+    mode = saved;
+    grid.prepend(...projects.map(project => makeCard(project, saved)));
+    updateToggle(true, projects.length);
+    status.textContent = projects.length === 1 ? '1 private project unlocked.' : projects.length + ' private projects unlocked.';
+    if (unlock.open) unlock.close();
+    checkTimer = setInterval(verifyMode, 30000);
+    expirationTimer = setTimeout(() => lock('Private access has expired.'), Math.max(0, (expiresAt - serverTime) * 1000));
+    if (document.hidden) document.body.classList.add('private-mode-shield');
+  }
+
+  function encodeProof(bytes) {
+    return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  }
+
+  async function beginOwnerSignIn() {
+    ownerSignIn.disabled = true;
+    errorMessage.textContent = '';
+    attempt?.abort();
+    try {
+      const verifier = encodeProof(crypto.getRandomValues(new Uint8Array(32)));
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+      if (!unlock.open || mode) {
+        ownerSignIn.disabled = false;
+        return;
+      }
+      // Only the short-lived challenge verifier survives the sign-in redirect.
+      sessionStorage.setItem(ownerProofKey, verifier);
+      const url = new URL('/owner-mode', service);
+      url.searchParams.set('challenge', encodeProof(new Uint8Array(hash)));
+      location.assign(url.href);
+    } catch {
+      ownerSignIn.disabled = false;
+      errorMessage.textContent = 'Could not start owner sign-in. Allow session storage and try again.';
+    }
+  }
+
+  async function resumeOwnerSignIn() {
+    if (location.origin !== publicOrigin) return;
+    const code = new URLSearchParams(location.hash.slice(1)).get('private-owner');
+    if (!code) return;
+    history.replaceState(history.state, '', '#work');
+    get('work').scrollIntoView({ behavior: 'instant' });
+    try {
+      const verifier = sessionStorage.getItem(ownerProofKey);
+      sessionStorage.removeItem(ownerProofKey);
+      if (code === 'denied') throw new Error('Owner access requires Hiep’s GitHub account.');
+      if (!verifier) throw new Error('Owner sign-in expired. Please try again.');
+      status.textContent = 'Opening Private Mode…';
+      const { token } = await (await request('/owner/exchange', { body: { code, verifier } })).json();
+      await activateMode(token);
+    } catch (error) {
+      status.textContent = error.message || 'Could not finish owner sign-in.';
+    }
+  }
+
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
     if (mode) {
@@ -213,20 +275,8 @@
     password.value = '';
     try {
       const session = await (await request('/unlock', { body: { password: input }, signal: pending.signal })).json();
-      const expiresIn = (session.expiresAt - session.serverTime) * 1000;
-      const options = { token: session.token, signal: pending.signal };
-      const [identity, listing] = await Promise.all([request('/session', options), request('/projects', options)]);
-      const [{ watermark }, { projects }] = await Promise.all([identity.json(), listing.json()]);
-      if (pending.signal.aborted || !unlock.open) return;
-      const saved = { token: session.token, watermark, controller: new AbortController() };
-      mode = saved;
-      grid.prepend(...projects.map(project => makeCard(project, saved)));
-      updateToggle(true, projects.length);
-      status.textContent = projects.length === 1 ? '1 private project unlocked.' : projects.length + ' private projects unlocked.';
-      unlock.close();
-      checkTimer = setInterval(verifyMode, 30000);
-      expirationTimer = setTimeout(() => lock('Private access has expired.'), expiresIn);
-      if (document.hidden) document.body.classList.add('private-mode-shield');
+      if (!unlock.open) return;
+      await activateMode(session.token, pending.signal);
     } catch (error) {
       if (!pending.signal.aborted) {
         errorMessage.textContent = error.status ? error.message : 'Could not connect. Please try again.';
@@ -241,7 +291,8 @@
   });
 
   unlock.querySelector('.private-dialog-close').addEventListener('click', () => unlock.close());
-  unlock.addEventListener('close', () => { attempt?.abort(); password.value = ''; });
+  unlock.addEventListener('close', () => { if (!unlock.open) { attempt?.abort(); password.value = ''; } });
+  ownerSignIn.addEventListener('click', beginOwnerSignIn);
   gallery.querySelector('.private-dialog-close').addEventListener('click', () => gallery.close());
   gallery.addEventListener('close', () => { if (!gallery.open) clearGallery(); });
   previous.addEventListener('click', () => showArtwork(imageIndex - 1));
@@ -267,4 +318,5 @@
     attempt?.abort();
     if (mode) lock('');
   });
+  resumeOwnerSignIn();
 })();
