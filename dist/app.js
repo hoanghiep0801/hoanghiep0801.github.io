@@ -254,9 +254,22 @@ const projects = {
         "height": 1350
       }
     ]
+  },
+  "shield": {
+    "title": "Serpent Shield",
+    "category": "PERSONAL / FANTASY PROP",
+    "description": "A fantasy shield with intertwined gold serpents framing a violet gemstone. Front, back, and side views show the finished piece, followed by the high-poly sculpt, low-poly topology, and baked detail.",
+    "images": [
+      "projects/serpent-shield/render.webp",
+      "projects/serpent-shield/high-poly.webp",
+      "projects/serpent-shield/low-poly.webp",
+      "projects/serpent-shield/bake.webp"
+    ],
+    "imageLabels": ["Final render", "High-poly sculpt", "Low-poly wireframe", "Baked detail"],
+    "credit": "3D artwork: Do Hoang Hiep"
   }
 };
-const imageSizes = {"projects/warrior/full-body.webp": [1920, 1920], "projects/warrior/portrait.webp": [1920, 1920], "projects/angel/render.webp": [2560, 1440], "projects/angel/breakdown.webp": [1919, 988], "arttoy-pair.webp": [1800, 1800], "arttoy-girl.webp": [1800, 1800], "arttoy-boy.webp": [1800, 1800], "projects/kshatriya/space-render.webp": [1920, 1080], "projects/blockclans/launcher.webp": [1280, 720], "projects/blockclans/flamethrower.webp": [1280, 720], "projects/blockclans/chainsaw.webp": [1280, 720], "projects/blockclans/rifle.webp": [1280, 720], "projects/snake-sword/front.webp": [1185, 2560], "projects/snake-sword/side.webp": [1185, 2560], "projects/snake-sword/back.webp": [1185, 2560], "projects/elemental-relics/verdigris.webp": [1080, 1350], "projects/elemental-relics/magma.webp": [1080, 1350], "projects/elemental-relics/wildfire.webp": [1080, 1350], "projects/elemental-relics/tide.webp": [1080, 1350], "projects/elemental-relics/collection.webp": [2160, 1000]};
+const imageSizes = {"projects/warrior/full-body.webp": [1920, 1920], "projects/warrior/portrait.webp": [1920, 1920], "projects/angel/render.webp": [2560, 1440], "projects/angel/breakdown.webp": [1919, 988], "arttoy-pair.webp": [1800, 1800], "arttoy-girl.webp": [1800, 1800], "arttoy-boy.webp": [1800, 1800], "projects/kshatriya/space-render.webp": [1920, 1080], "projects/blockclans/launcher.webp": [1280, 720], "projects/blockclans/flamethrower.webp": [1280, 720], "projects/blockclans/chainsaw.webp": [1280, 720], "projects/blockclans/rifle.webp": [1280, 720], "projects/snake-sword/front.webp": [1185, 2560], "projects/snake-sword/side.webp": [1185, 2560], "projects/snake-sword/back.webp": [1185, 2560], "projects/elemental-relics/verdigris.webp": [1080, 1350], "projects/elemental-relics/magma.webp": [1080, 1350], "projects/elemental-relics/wildfire.webp": [1080, 1350], "projects/elemental-relics/tide.webp": [1080, 1350], "projects/elemental-relics/collection.webp": [2160, 1000], "projects/serpent-shield/render.webp": [1831, 914], "projects/serpent-shield/high-poly.webp": [1386, 922], "projects/serpent-shield/low-poly.webp": [1347, 729], "projects/serpent-shield/bake.webp": [1350, 718]};
 const dialog=document.getElementById('project-dialog');
 const dialogTitle=document.getElementById('dialog-title');
 const dialogCategory=document.getElementById('dialog-category');
@@ -265,7 +278,7 @@ const dialogImages=document.getElementById('dialog-images');
 const dialogCredit=document.getElementById('dialog-credit');
 const dialogSource=document.getElementById('dialog-source');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const projectOrder=['warrior','summer','tiger','kshatriya','arttoy','autumn','angel','snake','relics','mavia','maviamini','blockclans'];
+const projectOrder=['warrior','summer','tiger','kshatriya','arttoy','autumn','angel','snake','relics','shield','mavia','maviamini','blockclans'];
 let currentProject;
 let projectTrigger;
 const imagePath=num=>typeof num==='number'?`assets/portfolio-${String(num).padStart(2,'0')}.webp`:`assets/${num}`;
@@ -297,13 +310,14 @@ function renderProject(key,trigger){
   dialogSource.hidden=!project.source;
   if(project.source){dialogSource.href=project.source;dialogSource.textContent=project.sourceLabel||'VIEW ORIGINAL PROJECT ↗';}else{dialogSource.removeAttribute('href');}
   dialogImages.replaceChildren(...project.images.map((num,index)=>{
+    const label=project.imageLabels?.[index];
     const frame=document.createElement('button');
     frame.type='button';
     frame.className='artwork-frame';
-    frame.setAttribute('aria-label',`Enlarge ${project.title}, image ${index+1}`);
+    frame.setAttribute('aria-label',`Enlarge ${project.title}, ${label||`image ${index+1}`}`);
     const img=document.createElement('img');
     img.src=imagePath(num);
-    img.alt=`${project.title} — ${index===0?'finished artwork':'additional artwork and production presentation '+index}`;
+    img.alt=`${project.title} — ${label||(index===0?'finished artwork':'additional artwork and production presentation '+index)}`;
     const size=typeof num==='number'?[2400,1350]:(imageSizes[num]||[1800,1800]);
     [img.width,img.height]=size;
     if(size[1]>size[0]*1.45)frame.classList.add('portrait-artwork');
@@ -360,8 +374,9 @@ function showImage(index){
   const project=projects[currentProject];
   imageIndex=(index+project.images.length)%project.images.length;
   viewerImage.src=imagePath(project.images[imageIndex]);
-  viewerImage.alt=`${project.title} — artwork ${imageIndex+1}`;
-  viewerCaption.textContent=`${project.title} / ${String(imageIndex+1).padStart(2,'0')} — ${String(project.images.length).padStart(2,'0')}`;
+  const label=project.imageLabels?.[imageIndex];
+  viewerImage.alt=`${project.title} — ${label||`artwork ${imageIndex+1}`}`;
+  viewerCaption.textContent=`${label||project.title} / ${String(imageIndex+1).padStart(2,'0')} — ${String(project.images.length).padStart(2,'0')}`;
   document.getElementById('viewer-prev').disabled=project.images.length<2;
   document.getElementById('viewer-next').disabled=project.images.length<2;
 }

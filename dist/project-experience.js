@@ -9,6 +9,7 @@
     autumn:{base:'23,19,15',colors:[[176,112,45],[55,99,142]],accent:'224,180,105'},
     angel:{base:'22,22,18',colors:[[169,159,124],[176,139,64]],accent:'223,207,158'},
     relics:{base:'13,23,29',colors:[[49,143,160],[202,97,40]],accent:'127,211,206'},
+    shield:{base:'19,16,23',colors:[[163,112,54],[85,57,115]],accent:'222,177,111'},
     snake:{base:'11,20,25',colors:[[45,137,153],[111,75,165]],accent:'117,201,211'},
     mavia:{base:'16,23,18',colors:[[64,130,98],[171,143,60]],accent:'171,202,131'},
     maviamini:{base:'12,23,24',colors:[[47,155,171],[114,157,66]],accent:'130,212,202'},
@@ -115,7 +116,11 @@
     const project=projects[key],theme=themes[key];panel.dataset.projectTheme=key;
     panel.style.setProperty('--project-base',theme.base);panel.style.setProperty('--project-primary',theme.colors[0].join(','));panel.style.setProperty('--project-secondary',theme.colors[1].join(','));panel.style.setProperty('--project-accent',theme.accent);
     oldSprites=sprites;sprites=theme.colors.map(smokeSprite);changedAt=performance.now();
-    panel.querySelectorAll('#dialog-images > .artwork-frame').forEach((target,i)=>addEntry(target,'image',i,imagePath(project.images[i]),`IMAGE ${String(i+1).padStart(2,'0')} / ${String(project.images.length).padStart(2,'0')}`,`Jump to image ${i+1} — ${project.title}`));
+    panel.querySelectorAll('#dialog-images > .artwork-frame').forEach((target,i)=>{
+      const label=project.imageLabels?.[i];
+      const caption=label||`IMAGE ${String(i+1).padStart(2,'0')} / ${String(project.images.length).padStart(2,'0')}`;
+      addEntry(target,'image',i,imagePath(project.images[i]),caption,`Jump to ${label||`image ${i+1}`} — ${project.title}`);
+    });
     panel.querySelectorAll('.project-motion figure').forEach((target,i)=>addEntry(target,'video',i,`assets/${project.videos[i].poster}`,`VIDEO ${String(i+1).padStart(2,'0')} / ${String(project.videos.length).padStart(2,'0')}`,`Jump to video ${i+1} — ${project.videos[i].label}`));
     const scene=panel.querySelector('.project-scene');if(scene)addEntry(scene,'scene',0,imagePath(project.images[0]),'INTERACTIVE 3D',`Jump to interactive 3D — ${project.title}`);
     const links=panel.querySelectorAll('.project-pagination > a');navigationCard(links[0],previous,'previous');navigationCard(links[1],next,'next');
