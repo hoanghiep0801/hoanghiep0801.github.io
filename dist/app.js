@@ -265,7 +265,7 @@ const projects = {
       "projects/serpent-shield/low-poly.webp",
       "projects/serpent-shield/bake.webp"
     ],
-    "imageLabels": ["Final render", "High-poly sculpt", "Low-poly wireframe", "Baked detail"],
+    "imageLabels": ["Render", "Sculpting (High Poly)", "Low Poly", "After Bake"],
     "credit": "3D artwork: Do Hoang Hiep"
   }
 };
@@ -326,7 +326,14 @@ function renderProject(key,trigger){
     hint.className='artwork-hint';
     hint.setAttribute('aria-hidden','true');
     hint.textContent='VIEW FULL SIZE ↗';
-    frame.append(img,hint);
+    if(label){
+      const caption=document.createElement('span');
+      caption.className='artwork-caption';
+      const title=document.createElement('span');
+      title.textContent=label;
+      caption.append(title,hint);
+      frame.append(img,caption);
+    }else frame.append(img,hint);
     frame.addEventListener('click',()=>openImage(index));
     return frame;
   }));
