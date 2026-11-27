@@ -1,0 +1,88 @@
+.private-mode-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px 22px;
+}
+.private-mode-toggle, .private-action, .private-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+.private-mode-toggle {
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.private-mode-toggle svg, .private-mode-toggle[data-unlocked] { color: var(--orange); }
+.private-mode-toggle[hidden] { display: none; }
+.private-mode-status { margin: -14px 0 24px; color: var(--text); font-size: 13px; }
+.private-mode-status:empty, #private-unlock-error:empty { display: none; }
+.private-mode-toggle:hover, .private-action:hover, .private-dialog-close:hover { border-color: var(--orange); }
+.private-mode-toggle:focus-visible, .private-dialog button:focus-visible, .private-dialog input:focus-visible, .private-mode-card button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+.private-mode-card { min-width: 0; }
+.private-mode-card .project-image { aspect-ratio: 1.42; }
+.private-mode-card .project-image canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.private-mode-card .image-index { color: var(--text); text-shadow: 0 1px 3px #000; }
+.private-mode-card .project-meta button { padding: 0; color: inherit; text-align: left; }
+.private-dialog { margin: auto; }
+body:has(.private-dialog[open]) { overflow: hidden; }
+#private-unlock { width: min(480px, calc(100% - 30px)); }
+#private-project { width: min(1080px, calc(100% - 30px)); }
+.private-dialog-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(16px, 4vw, 30px);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.private-dialog-bar h2 { font-size: 38px; }
+.private-dialog-close { min-width: 44px; padding: 0; color: var(--orange); font-size: 26px; }
+#private-unlock-form, .private-project-intro { padding: 24px clamp(16px, 4vw, 30px); }
+#private-unlock-form p, .private-project-intro > p:last-child { color: var(--muted); line-height: 1.65; font-size: 14px; }
+#private-unlock-form label { display: block; margin: 24px 0 8px; font-size: 13px; }
+#private-password { width: 100%; font: inherit; padding: 12px; background: #0d0e0e; border: 1px solid var(--line); color: var(--text); }
+#private-unlock-form #private-unlock-error { margin-top: 10px; color: #ffa98f; }
+#private-unlock-form button { width: 100%; margin-top: 20px; background: var(--orange); color: #121110; font-weight: 800; }
+.private-action:disabled { opacity: .5; cursor: default; }
+.private-project-intro h2 { margin: 8px 0 14px; font-size: clamp(42px, 8vw, 76px); }
+.private-project-intro .micro-label { color: var(--orange); }
+.private-project-frame { margin: 0; box-sizing: border-box; background: #0a0c0d; }
+#private-project-image { display: grid; place-items: center; min-height: 100px; }
+#private-project-image canvas { display: block; max-width: 100%; width: auto; height: auto; max-height: 65svh; object-fit: contain; }
+#private-project-caption, #private-project-credit { padding: 12px clamp(16px, 4vw, 30px); color: var(--muted); font-size: 13px; }
+.private-project-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px clamp(16px, 4vw, 30px);
+  border-top: 1px solid var(--line);
+}
+#private-project-position { white-space: nowrap; font: 12px var(--mono); }
+.private-mode-shield [data-private-project], .private-mode-shield #private-project { visibility: hidden; }
+[data-private-project] canvas, #private-project canvas { user-select: none; -webkit-touch-callout: none; }
+@media (max-width: 760px) {
+  .private-mode-toolbar { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .private-mode-toolbar .micro-label { margin: 0; }
+  .private-mode-toggle { font-size: 10px; padding-inline: 10px; }
+  .private-mode-status { margin-top: -9px; }
+  .private-mode-card .project-image { aspect-ratio: 1.05; }
+}
+@media print {
+  [data-private-project], .private-mode-toggle, #private-project, #private-unlock { display: none !important; }
+}

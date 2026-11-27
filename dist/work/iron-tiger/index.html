@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="polish.css">
   <link rel="stylesheet" href="project-experience.css">
   <link rel="stylesheet" href="hero-reel.css">
+  <link rel="stylesheet" href="private-mode.css?v=1">
   <script src="app.js?v=hide-angel-20261117-1" defer></script>
   <script src="media.js" defer></script>
   <script src="routing.js?v=hide-angel-20261117-1" defer></script>
@@ -29,6 +30,7 @@
   <script src="project-experience.js?v=hide-angel-20261117-1" defer></script>
   <script src="smoke.js" defer></script>
   <script src="effects.js" defer></script>
+  <script src="private-mode.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
@@ -102,10 +104,15 @@
         <h2 id="work-title">CHARACTERS.<br><span class="outline-text">WITH CHARACTER.</span></h2>
         <p>Personal explorations, from grounded realism<br class="desktop-break"> to stylized worlds.<br><span class="muted">Different worlds. The same attention to detail.</span></p>
       </div>
-      <div class="work-toolbar">
+      <div class="work-toolbar private-mode-toolbar">
         <span class="micro-label">PERSONAL PROJECTS</span>
+        <button id="private-mode-toggle" class="private-mode-toggle" type="button" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14v2.5"/></svg>
+          <span>Private Mode</span>
+        </button>
         <span class="project-count" aria-live="polite">08 PROJECTS</span>
       </div>
+      <p id="private-mode-status" class="private-mode-status" role="status"></p>
       <div class="project-grid">
         <article class="project-card wide-card" data-category="realistic">
           <a class="project-image image-warrior" data-project="warrior" aria-label="View Viking Lord project" href="work/viking-lord/">
@@ -164,7 +171,7 @@
           <div class="project-meta"><div><h3><a data-project="relics" href="work/elemental-relics/">Elemental Relics</a></h3><p>Personal project · Four stylized fantasy weapons</p></div><span>08</span></div>
         </article>
       </div>
-      <div class="work-end"><span>MORE CHARACTERS. MORE STORIES.</span><div class="social-work-links"><a class="text-link" href="private/index.html">PRIVATE PORTFOLIO <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.artstation.com/hoang_hiep" target="_blank" rel="noopener">ARTSTATION <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.instagram.com/do_hoang_hiep/" target="_blank" rel="noopener">INSTAGRAM / PROCESS <span aria-hidden="true">↗</span></a></div></div>
+      <div class="work-end"><span>MORE CHARACTERS. MORE STORIES.</span><div class="social-work-links"><a class="text-link" href="https://www.artstation.com/hoang_hiep" target="_blank" rel="noopener">ARTSTATION <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.instagram.com/do_hoang_hiep/" target="_blank" rel="noopener">INSTAGRAM / PROCESS <span aria-hidden="true">↗</span></a></div></div>
     </section>
 
     <section id="production" class="production-section section-pad" aria-labelledby="production-title">
@@ -213,6 +220,25 @@
   </main>
 
   <footer class="site-footer"><a class="wordmark" href="#top">HOANG HIEP<span class="brand-dot" aria-hidden="true"></span></a><span>© 2026 DO HOANG HIEP</span><a href="#top">BACK TO TOP ↑</a></footer>
+
+  <dialog id="private-unlock" class="private-dialog" aria-labelledby="private-unlock-title">
+    <div class="private-dialog-bar"><h2 id="private-unlock-title">Private Mode</h2><button class="private-dialog-close" type="button" aria-label="Close private mode">×</button></div>
+    <form id="private-unlock-form">
+      <p>Enter the password Hiep shared with you to reveal private projects in Selected Work.</p>
+      <label for="private-password">Access password</label>
+      <input id="private-password" name="password" type="password" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus aria-describedby="private-unlock-error">
+      <p id="private-unlock-error" role="alert"></p>
+      <button class="private-action" type="submit">Unlock projects <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="private-project" class="private-dialog" aria-labelledby="private-project-title">
+    <div class="private-dialog-bar"><span class="micro-label">PRIVATE PROJECT</span><button class="private-dialog-close" type="button" aria-label="Close private project" autofocus>×</button></div>
+    <div class="private-project-intro"><p id="private-project-category" class="micro-label"></p><h2 id="private-project-title"></h2><p id="private-project-description"></p></div>
+    <figure class="private-project-frame"><div id="private-project-image"></div><figcaption id="private-project-caption" aria-live="polite"></figcaption></figure>
+    <div class="private-project-controls"><button id="private-previous" class="private-action" type="button">← Previous</button><span id="private-project-position"></span><button id="private-next" class="private-action" type="button">Next →</button></div>
+    <p id="private-project-credit"></p>
+  </dialog>
 
   <dialog id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-bar"><span class="micro-label">PROJECT VIEW</span><div class="dialog-tools"><button id="copy-project-link" class="project-share" type="button">Copy link <span aria-hidden="true">↗</span></button><button class="dialog-close" type="button" aria-label="Close project">Close <span aria-hidden="true">×</span></button></div></div>

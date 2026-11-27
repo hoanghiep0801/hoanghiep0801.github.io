@@ -36,6 +36,8 @@
 }
 .access-button span { color: var(--orange); }
 .access-button:hover { border-color: var(--orange); }
+.access-account { display: block; width: fit-content; margin-top: 20px; color: var(--muted); font-size: 13px; }
+.access-account:hover { color: var(--text); }
 .private-access a:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; }
 @media (max-width: 760px) {
   .access-main { min-height: calc(100svh - 68px); padding-inline: 6%; }
