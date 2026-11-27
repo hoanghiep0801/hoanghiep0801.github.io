@@ -20,8 +20,8 @@
   // Important facial/mechanical details in the full-bleed exports. Crop around
   // these details on unusual ratios instead of shrinking the whole artwork.
   const headBounds={
-    desktop:{warrior:[70,410],tiger:[90,480],summer:[170,510],kshatriya:[115,360],arttoy:[190,540],autumn:[180,470]},
-    mobile:{warrior:[90,470],tiger:[140,670],summer:[350,760],kshatriya:[120,620],arttoy:[370,780],autumn:[230,650]}
+    desktop:{warrior:[70,410],tiger:[90,480],summer:[170,510],angel:[150,310],kshatriya:[115,360],arttoy:[190,540],autumn:[180,470]},
+    mobile:{warrior:[90,470],tiger:[140,670],summer:[350,760],angel:[300,600],kshatriya:[120,620],arttoy:[370,780],autumn:[230,650]}
   };
   function frameArtwork(){
     const format=mode(),[sourceWidth,sourceHeight]=format==='mobile'?[1080,1920]:[1920,1080];
@@ -59,8 +59,8 @@
     playhead=Math.max(0,Math.min(duration-.001,t));showShot(indexAt(playhead));
     if(!scrubbing)scrub.value=String(playhead);
     scrub.style.setProperty('--reel-progress',`${playhead/duration*100}%`);
-    time.textContent=`00:${String(Math.floor(playhead)).padStart(2,'0')} / 00:${String(Math.floor(duration)).padStart(2,'0')}`;
-    const valueText=`${projects[keys[active]].title}, ${Math.floor(playhead)} of ${Math.floor(duration)} seconds`;
+    time.textContent=`00:${String(Math.floor(playhead)).padStart(2,'0')} / 00:${duration}`;
+    const valueText=`${projects[keys[active]].title}, ${Math.floor(playhead)} of ${duration} seconds`;
     if(scrub.getAttribute('aria-valuetext')!==valueText)scrub.setAttribute('aria-valuetext',valueText);
   }
   function syncShot(){if(pendingTime===null&&seekingTarget===null)updateProgress(video.currentTime||0);}
