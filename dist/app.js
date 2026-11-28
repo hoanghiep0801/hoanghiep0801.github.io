@@ -215,7 +215,7 @@ const projects = {
   "relics": {
     "title": "Elemental Relics",
     "category": "PERSONAL / STYLIZED WEAPON COLLECTION",
-    "description": "Four stylized fantasy weapons, exploring weathered copper, glowing magma, flame-touched wood, and flowing water. A personal 3D interpretation of existing 2D concepts, presented through still renders and four motion studies.",
+    "description": "Four stylized fantasy weapons exploring weathered copper, glowing magma, flame-touched wood, and flowing water. I reinterpreted existing 2D concepts in 3D, explored an AI-assisted workflow, then brought the weapon models into Unity to create visual effects and render stills and four motion studies.",
     "images": [
       "projects/elemental-relics/collection.webp",
       "projects/elemental-relics/verdigris.webp",
