@@ -25,6 +25,8 @@
 .case-kicker { margin: 0 0 13px; font: 12px/1.6 var(--mono); letter-spacing: .11em; text-transform: uppercase; }
 .case-hero h1 { margin: 0; font: 650 clamp(49px, 9vw, 129px)/.86 var(--display); text-transform: uppercase; letter-spacing: -.015em; }
 .case-hero h1 span { display: block; margin-top: .14em; color: #b5c5dd; font-size: .62em; }
+.case-description { max-width: 55ch; margin: clamp(18px, 3vw, 30px) 0 0; color: var(--case-muted); font-size: clamp(14px, 1.6vw, 17px); line-height: 1.7; }
+.case-description strong { color: var(--case-text); font-weight: 700; }
 .case-nav {
   position: sticky;
   z-index: 4;
