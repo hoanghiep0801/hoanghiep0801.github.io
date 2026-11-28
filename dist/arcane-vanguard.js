@@ -19,7 +19,7 @@
   const compact = matchMedia('(max-width: 760px)');
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const intersections = new Map();
-  let selectedGroup, viewerGroup, currentIndex, swipeStart;
+  let selectedGroup, viewerGroup, currentIndex, swipeStart, pendingSectionFocus;
   let previewCard, previewVideo, previewDelay, previewFrame;
   let motion = true;
   try { motion = localStorage.getItem('hiep-portfolio-motion') !== 'off'; } catch { /* deny storage is supported */ }
@@ -131,14 +131,22 @@
     scheduleMobilePreview();
   }
 
-  navigation.addEventListener('click', event => {
+  function followSectionLink(event) {
     const link = event.target.closest('a');
-    if (link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) chooseSection(link.hash.slice(1));
-  });
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const id = link.hash.slice(1);
+    pendingSectionFocus = event.currentTarget === navigation ? undefined : id;
+    chooseSection(id);
+  }
+  navigation.addEventListener('click', followSectionLink);
+  content.querySelectorAll('.case-section-nav').forEach(nav => nav.addEventListener('click', followSectionLink));
   window.addEventListener('hashchange', () => {
     const id = location.hash.slice(1);
     chooseSection(id || 'asset');
-    groups.get(id)?.section.scrollIntoView({ block: 'start' });
+    const group = groups.get(id);
+    group?.section.scrollIntoView({ block: 'start' });
+    if (pendingSectionFocus === id) group?.section.querySelector('h2').focus({ preventScroll: true });
+    pendingSectionFocus = undefined;
   });
   content.dataset.tabs = '';
   const initial = location.hash.slice(1);

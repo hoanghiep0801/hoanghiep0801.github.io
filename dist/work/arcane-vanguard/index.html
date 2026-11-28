@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../../arcane-vanguard.css?v=arcane-3">
-  <script src="../../arcane-vanguard.js?v=arcane-2" defer></script>
+  <link rel="stylesheet" href="../../arcane-vanguard.css?v=arcane-4">
+  <script src="../../arcane-vanguard.js?v=arcane-4" defer></script>
 </head>
 <body class="arcane-case">
   <header class="site-header case-header">
@@ -35,7 +35,7 @@
     </nav>
     <div class="case-content">
       <section class="case-section" id="asset" aria-labelledby="asset-title">
-        <header class="case-section-header"><h2 id="asset-title">Asset</h2><p>Stylized weapons and props shown in turntable renders.</p></header>
+        <header class="case-section-header"><h2 id="asset-title" tabindex="-1">Asset</h2><p>Stylized weapons and props shown in turntable renders.</p></header>
         <div class="case-picks"><!-- asset-picks -->
           <button class="case-piece" type="button" aria-label="View Star Staff" data-title="Star Staff" data-kind="Turntable" data-video="../../assets/projects/arcane-vanguard/asset/star-staff.mp4">
             <span class="case-artwork"><img src="../../assets/projects/arcane-vanguard/asset/star-staff.webp" alt="" loading="lazy" decoding="async"><span class="case-expand" aria-hidden="true">↗</span></span>
@@ -138,9 +138,13 @@
             <span class="case-label">Stitched Orb<small>Turntable</small></span>
           </button>
         <!-- /asset-more --></div></details>
+        <nav class="case-section-nav" aria-label="Continue from Asset">
+          <a href="#environment"><span><small>Also explore</small><strong>Environment</strong></span><span class="case-section-arrow" aria-hidden="true">↗</span></a>
+          <a class="case-section-next" href="#character"><span><small>Next section</small><strong>Character</strong></span><span class="case-section-arrow" aria-hidden="true">→</span></a>
+        </nav>
       </section>
       <section class="case-section" id="character" aria-labelledby="character-title">
-        <header class="case-section-header"><h2 id="character-title">Character</h2><p>Character renders and turntables from the game’s roster.</p></header>
+        <header class="case-section-header"><h2 id="character-title" tabindex="-1">Character</h2><p>Character renders and turntables from the game’s roster.</p></header>
         <div class="case-picks"><!-- character-picks -->
           <button class="case-piece" type="button" aria-label="View Leona" data-title="Leona" data-kind="Turntable" data-video="../../assets/projects/arcane-vanguard/character/leona.mp4">
             <span class="case-artwork"><img src="../../assets/projects/arcane-vanguard/character/leona.webp" alt="" loading="lazy" decoding="async"><span class="case-expand" aria-hidden="true">↗</span></span>
@@ -191,9 +195,13 @@
             <span class="case-label">Kendo Schoolgirl<small>Turntable</small></span>
           </button>
         <!-- /character-more --></div></details>
+        <nav class="case-section-nav" aria-label="Continue from Character">
+          <a href="#asset"><span><small>Previous section</small><strong>Asset</strong></span><span class="case-section-arrow" aria-hidden="true">←</span></a>
+          <a class="case-section-next" href="#environment"><span><small>Next section</small><strong>Environment</strong></span><span class="case-section-arrow" aria-hidden="true">→</span></a>
+        </nav>
       </section>
       <section class="case-section" id="environment" aria-labelledby="environment-title">
-        <header class="case-section-header"><h2 id="environment-title">Environment</h2><p>Boss arenas and dungeon passages shown in overviews and flythroughs.</p></header>
+        <header class="case-section-header"><h2 id="environment-title" tabindex="-1">Environment</h2><p>Boss arenas and dungeon passages shown in overviews and flythroughs.</p></header>
         <div class="case-picks"><!-- environment-picks -->
           <button class="case-piece" type="button" aria-label="View Fire Arena" data-title="Fire Arena" data-kind="Flythrough" data-video="../../assets/projects/arcane-vanguard/environment/fire-arena.mp4">
             <span class="case-artwork"><img src="../../assets/projects/arcane-vanguard/environment/fire-arena.webp" alt="" loading="lazy" decoding="async"><span class="case-expand" aria-hidden="true">↗</span></span>
@@ -234,6 +242,10 @@
             <span class="case-label">Overgrown Passage<small>Flythrough</small></span>
           </button>
         <!-- /environment-visible --></div>
+        <nav class="case-section-nav" aria-label="Continue from Environment">
+          <a href="#character"><span><small>Previous section</small><strong>Character</strong></span><span class="case-section-arrow" aria-hidden="true">←</span></a>
+          <a class="case-section-next" href="#asset"><span><small>Back to first section</small><strong>Asset</strong></span><span class="case-section-arrow" aria-hidden="true">↗</span></a>
+        </nav>
       </section>
     </div>
   </main>
