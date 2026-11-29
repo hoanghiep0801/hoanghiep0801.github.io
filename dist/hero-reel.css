@@ -47,7 +47,7 @@
   .hero-timeline{max-width:360px}.hero-timeline-label{font-size:8px}#hero-scrub{height:36px}
   .hero{min-height:780px;height:calc(100svh - 68px);max-height:980px}
   .hero .hero-shade{background:linear-gradient(180deg,rgba(4,7,9,.3),transparent 17%,transparent 35%,rgba(6,10,10,.72) 54%,#0d1110 85%)}
-  .hero-intro{top:auto;bottom:198px;left:5%;right:5%;width:auto}
+  .hero-intro{top:auto;bottom:182px;left:5%;right:5%;width:auto}
   .hero-intro p{font-size:15px;line-height:1.5;margin:7px 0 10px}
   .hero-intro .micro-label{font-size:9px}
   .hero-feature{margin-top:16px;padding-top:12px}
@@ -60,5 +60,5 @@
   .hero-caption-row .featured-link{max-width:none;width:100%;font-size:10px;margin:0;min-height:36px}
   .hero-topline .eyebrow,.location{font-size:9px}
 }
-@media(max-width:380px){.hero{min-height:800px}.hero-intro{bottom:210px}#hero-shot-title{font-size:24px}}
+@media(max-width:380px){.hero{min-height:800px}.hero-intro{bottom:194px}#hero-shot-title{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.hero,.hero-vapor,.hero-reel{transition:none}.hero-vapor{display:none}.hero-chapters button>span{transition:none}}

@@ -20,8 +20,8 @@
   // Important facial/mechanical details in the full-bleed exports. Crop around
   // these details on unusual ratios instead of shrinking the whole artwork.
   const headBounds={
-    desktop:{warrior:[70,410],tiger:[90,480],summer:[170,510],angel:[150,310],kshatriya:[115,360],arttoy:[190,540],autumn:[180,470]},
-    mobile:{warrior:[90,470],tiger:[140,670],summer:[350,760],angel:[300,600],kshatriya:[120,620],arttoy:[370,780],autumn:[230,650]}
+    desktop:{verdant:[54,560],warrior:[70,410],tiger:[90,480],summer:[170,510],angel:[150,310],kshatriya:[115,360],arttoy:[190,540],autumn:[180,470]},
+    mobile:{verdant:[90,560],warrior:[90,470],tiger:[140,670],summer:[350,760],angel:[300,600],kshatriya:[120,620],arttoy:[370,780],autumn:[230,650]}
   };
   function frameArtwork(){
     const format=mode(),[sourceWidth,sourceHeight]=format==='mobile'?[1080,1920]:[1920,1080];
