@@ -60,11 +60,8 @@
 .image-relics>.motion-preview{object-fit:contain;background:#111b25}
 @media(max-width:600px){.image-relics{aspect-ratio:.8}}
 
-.shield-card{grid-column:1/-1}
-.image-shield{aspect-ratio:1831/914;background:#161616}
-.image-shield>picture{display:block;width:100%;height:100%}
+.image-shield{aspect-ratio:1;background:#191818}
 .image-shield img{object-fit:contain}
-@media(max-width:600px){.image-shield{aspect-ratio:760/914}}
 
 .artwork-caption{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:12px clamp(12px,3vw,24px);background:#151515;border-top:1px solid #ffffff1a;color:var(--text);font:12px/1.5 var(--mono)}
 .artwork-caption .artwork-hint{position:static;padding:0;background:none;color:var(--orange);opacity:1;transform:none;white-space:nowrap}

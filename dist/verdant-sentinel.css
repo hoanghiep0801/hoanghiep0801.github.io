@@ -1,35 +1,11 @@
-.verdant-card {
-  grid-column: 1 / -1;
-}
-
-.verdant-card .verdant-cover {
-  aspect-ratio: 2.7;
+.verdant-cover {
+  aspect-ratio: 1;
   background: #1b1b1b;
-}
-
-.verdant-portraits {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  background: #70664b;
-}
-
-.verdant-portraits img {
-  display: block;
-  min-width: 0;
-  min-height: 0;
-  object-position: center 53%;
 }
 
 .verdant-cover > .motion-preview {
   object-fit: contain;
   background: #1b191c;
-}
-
-.verdant-card .project-meta h3 {
-  font-size: clamp(27px, 3.5vw, 46px);
 }
 
 #project-dialog[data-project-theme="verdant"] .dialog-intro {
@@ -145,7 +121,6 @@
 }
 
 @media (max-width: 700px) {
-  .verdant-card .verdant-cover { aspect-ratio: 1.38; }
   #project-dialog[data-project-theme="verdant"] .dialog-images {
     grid-template-columns: minmax(0, 1fr);
   }

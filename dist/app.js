@@ -308,7 +308,7 @@ const dialogImages=document.getElementById('dialog-images');
 const dialogCredit=document.getElementById('dialog-credit');
 const dialogSource=document.getElementById('dialog-source');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const projectOrder=['verdant','warrior','summer','tiger','kshatriya','arttoy','autumn','angel','snake','relics','shield','mavia','maviamini','blockclans'];
+const projectOrder=['verdant','warrior','summer','tiger','kshatriya','arttoy','angel','shield','autumn','snake','relics','mavia','maviamini','blockclans'];
 let currentProject;
 let projectTrigger;
 const imagePath=num=>typeof num==='number'?`assets/portfolio-${String(num).padStart(2,'0')}.webp`:`assets/${num}`;
