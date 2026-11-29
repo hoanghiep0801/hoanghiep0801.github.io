@@ -1,5 +1,35 @@
 'use strict';
 const projects = {
+  "verdant": {
+    "title": "Verdant Sentinel",
+    "category": "PERSONAL / FANTASY CHARACTER",
+    "description": "A stylized fantasy warrior in emerald cloth and engraved metal armor. The showreel matches the helmeted and unhelmeted silhouettes mid-turn, then moves in on the armor and blade details. Explore each character variant and both swords in their own turntables.",
+    "images": [
+      "projects/verdant-sentinel/character-helmeted.webp",
+      "projects/verdant-sentinel/character-unhelmeted.webp",
+      "projects/verdant-sentinel/sword-broad.webp",
+      "projects/verdant-sentinel/sword-slim.webp"
+    ],
+    "imageLabels": ["Helmeted character", "Unhelmeted character", "Engraved greatsword", "Slender sword"],
+    "imageClips": [
+      "projects/verdant-sentinel/character-helmeted.mp4",
+      "projects/verdant-sentinel/character-unhelmeted.mp4",
+      "projects/verdant-sentinel/sword-broad.mp4",
+      "projects/verdant-sentinel/sword-slim.mp4"
+    ],
+    "credit": "3D artwork: Do Hoang Hiep",
+    "showreelFirst": true,
+    "videos": [
+      {
+        "src": "projects/verdant-sentinel/model-showreel.mp4",
+        "preview": "projects/verdant-sentinel/model-preview.mp4",
+        "poster": "projects/verdant-sentinel/showreel-poster.webp",
+        "label": "Verdant Sentinel — model showreel",
+        "width": 1440,
+        "height": 1440
+      }
+    ]
+  },
   "warrior": {
     "title": "Viking Lord",
     "category": "PERSONAL / REALISTIC CHARACTER",
@@ -269,7 +299,7 @@ const projects = {
     "credit": "3D artwork: Do Hoang Hiep"
   }
 };
-const imageSizes = {"projects/warrior/full-body.webp": [1920, 1920], "projects/warrior/portrait.webp": [1920, 1920], "projects/angel/render.webp": [2560, 1440], "projects/angel/breakdown.webp": [1919, 988], "arttoy-pair.webp": [1800, 1800], "arttoy-girl.webp": [1800, 1800], "arttoy-boy.webp": [1800, 1800], "projects/kshatriya/space-render.webp": [1920, 1080], "projects/blockclans/launcher.webp": [1280, 720], "projects/blockclans/flamethrower.webp": [1280, 720], "projects/blockclans/chainsaw.webp": [1280, 720], "projects/blockclans/rifle.webp": [1280, 720], "projects/snake-sword/front.webp": [1185, 2560], "projects/snake-sword/side.webp": [1185, 2560], "projects/snake-sword/back.webp": [1185, 2560], "projects/elemental-relics/verdigris.webp": [1080, 1350], "projects/elemental-relics/magma.webp": [1080, 1350], "projects/elemental-relics/wildfire.webp": [1080, 1350], "projects/elemental-relics/tide.webp": [1080, 1350], "projects/elemental-relics/collection.webp": [2160, 1000], "projects/serpent-shield/render.webp": [1831, 914], "projects/serpent-shield/high-poly.webp": [1386, 922], "projects/serpent-shield/low-poly.webp": [1347, 729], "projects/serpent-shield/bake.webp": [1350, 718]};
+const imageSizes = {"projects/verdant-sentinel/character-helmeted.webp": [1920, 1920], "projects/verdant-sentinel/character-unhelmeted.webp": [1920, 1920], "projects/verdant-sentinel/sword-broad.webp": [1440, 1440], "projects/verdant-sentinel/sword-slim.webp": [1440, 1440], "projects/warrior/full-body.webp": [1920, 1920], "projects/warrior/portrait.webp": [1920, 1920], "projects/angel/render.webp": [2560, 1440], "projects/angel/breakdown.webp": [1919, 988], "arttoy-pair.webp": [1800, 1800], "arttoy-girl.webp": [1800, 1800], "arttoy-boy.webp": [1800, 1800], "projects/kshatriya/space-render.webp": [1920, 1080], "projects/blockclans/launcher.webp": [1280, 720], "projects/blockclans/flamethrower.webp": [1280, 720], "projects/blockclans/chainsaw.webp": [1280, 720], "projects/blockclans/rifle.webp": [1280, 720], "projects/snake-sword/front.webp": [1185, 2560], "projects/snake-sword/side.webp": [1185, 2560], "projects/snake-sword/back.webp": [1185, 2560], "projects/elemental-relics/verdigris.webp": [1080, 1350], "projects/elemental-relics/magma.webp": [1080, 1350], "projects/elemental-relics/wildfire.webp": [1080, 1350], "projects/elemental-relics/tide.webp": [1080, 1350], "projects/elemental-relics/collection.webp": [2160, 1000], "projects/serpent-shield/render.webp": [1831, 914], "projects/serpent-shield/high-poly.webp": [1386, 922], "projects/serpent-shield/low-poly.webp": [1347, 729], "projects/serpent-shield/bake.webp": [1350, 718]};
 const dialog=document.getElementById('project-dialog');
 const dialogTitle=document.getElementById('dialog-title');
 const dialogCategory=document.getElementById('dialog-category');
@@ -278,7 +308,7 @@ const dialogImages=document.getElementById('dialog-images');
 const dialogCredit=document.getElementById('dialog-credit');
 const dialogSource=document.getElementById('dialog-source');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const projectOrder=['warrior','summer','tiger','kshatriya','arttoy','autumn','angel','snake','relics','shield','mavia','maviamini','blockclans'];
+const projectOrder=['verdant','warrior','summer','tiger','kshatriya','arttoy','autumn','angel','snake','relics','shield','mavia','maviamini','blockclans'];
 let currentProject;
 let projectTrigger;
 const imagePath=num=>typeof num==='number'?`assets/portfolio-${String(num).padStart(2,'0')}.webp`:`assets/${num}`;
@@ -292,6 +322,36 @@ dialog.append(projectNav);
 const mediaToolbar=document.createElement('div');mediaToolbar.className='project-media-toolbar';
 const motionJump=document.createElement('button');motionJump.type='button';motionJump.className='text-link';
 mediaToolbar.append(motionJump);dialogImages.before(mediaToolbar);
+function makePairedArtwork(frame,img,src,poster,label,index){
+  const figure=document.createElement('figure');
+  figure.className='paired-artwork';
+  frame.setAttribute('aria-label',`${label} turntable`);
+  frame.setAttribute('aria-pressed','false');
+  const badge=document.createElement('span');
+  badge.className='paired-artwork-badge';
+  badge.setAttribute('aria-hidden','true');
+  const play=document.createElement('span');
+  play.className='paired-play';
+  play.textContent='▶ PLAY TURNTABLE';
+  const pause=document.createElement('span');
+  pause.className='paired-pause';
+  pause.textContent='Ⅱ PAUSE';
+  badge.append(play,pause);
+  frame.append(img,badge);
+  window.PortfolioMedia.bindArtworkPreview(frame,{src,poster,width:img.width,height:img.height});
+  const caption=document.createElement('figcaption');
+  const title=document.createElement('span');
+  title.textContent=label;
+  const enlarge=document.createElement('button');
+  enlarge.type='button';
+  enlarge.className='text-link';
+  enlarge.textContent='VIEW IMAGE ↗';
+  enlarge.setAttribute('aria-label',`View image, ${label}`);
+  enlarge.addEventListener('click',()=>openImage(index));
+  caption.append(title,enlarge);
+  figure.append(frame,caption);
+  return figure;
+}
 function renderProject(key,trigger){
   window.PortfolioMedia?.disposeScene();
   window.PortfolioMedia?.pausePreviews();
@@ -305,8 +365,11 @@ function renderProject(key,trigger){
   dialogDescription.textContent=project.description;
   dialogCredit.textContent=project.credit;
   mediaToolbar.hidden=!project.videos?.length;
-  motionJump.textContent=project.videos?.length===1?'WATCH VIDEO ↓':`${String(project.videos?.length||0).padStart(2,'0')} VIDEOS ↓`;
-  motionJump.onclick=()=>dialogImages.querySelector('.project-motion')?.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
+  motionJump.textContent=project.showreelFirst?'PLAY SHOWREEL ↗':project.videos?.length===1?'WATCH VIDEO ↓':`${String(project.videos?.length||0).padStart(2,'0')} VIDEOS ↓`;
+  motionJump.onclick=()=>{
+    if(project.showreelFirst)window.PortfolioMedia.openVideo(project.videos[0],motionJump);
+    else dialogImages.querySelector('.project-motion')?.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
+  };
   dialogSource.hidden=!project.source;
   if(project.source){dialogSource.href=project.source;dialogSource.textContent=project.sourceLabel||'VIEW ORIGINAL PROJECT ↗';}else{dialogSource.removeAttribute('href');}
   dialogImages.replaceChildren(...project.images.map((num,index)=>{
@@ -322,6 +385,8 @@ function renderProject(key,trigger){
     [img.width,img.height]=size;
     if(size[1]>size[0]*1.45)frame.classList.add('portrait-artwork');
     if(index>0)img.loading='lazy';
+    const clip=project.imageClips?.[index];
+    if(clip)return makePairedArtwork(frame,img,clip,num,label||`Image ${index+1}`,index);
     const hint=document.createElement('span');
     hint.className='artwork-hint';
     hint.setAttribute('aria-hidden','true');
@@ -340,9 +405,10 @@ function renderProject(key,trigger){
   if(project.videos?.length){
     const section=document.createElement('section');
     section.className='project-motion';section.setAttribute('aria-label',`${project.title} videos`);
-    const heading=document.createElement('h3');heading.textContent='IN MOTION';section.append(heading);
+    const heading=document.createElement('h3');heading.textContent=project.showreelFirst?'MODEL SHOWREEL':'IN MOTION';section.append(heading);
     project.videos.forEach(clip=>section.append(window.PortfolioMedia.makePreview(clip)));
-    dialogImages.append(section);
+    if(project.showreelFirst)dialogImages.prepend(section);
+    else dialogImages.append(section);
   }
   if(project.viewer)dialogImages.append(window.PortfolioMedia.makeScene(project));
   const position=projectOrder.indexOf(key);

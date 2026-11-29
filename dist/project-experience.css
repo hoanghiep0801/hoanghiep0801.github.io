@@ -16,7 +16,7 @@
 .filmstrip-badge{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#000d);color:#fff;font:10px/1.7 var(--mono);text-align:left;padding:4px 6px 1px}
 .filmstrip-item[aria-current=true]{border-color:rgb(var(--project-accent));box-shadow:0 0 0 1px rgba(var(--project-accent),.3);opacity:1}
 .filmstrip-item:focus-visible{outline-offset:2px;outline-color:rgb(var(--project-accent))}
-#project-dialog .dialog-images>.artwork-frame,#project-dialog .project-motion,#project-dialog .project-motion figure,#project-dialog .project-scene{scroll-margin-top:calc(var(--project-bar-height) + var(--project-rail-height) + 12px)}
+#project-dialog .dialog-images>:is(.artwork-frame,.paired-artwork),#project-dialog .project-motion,#project-dialog .project-motion figure,#project-dialog .project-scene{scroll-margin-top:calc(var(--project-bar-height) + var(--project-rail-height) + 12px)}
 #project-dialog .project-pagination{padding:30px;gap:20px;border-top:1px solid rgba(var(--project-accent),.18);background:rgba(var(--project-base),.7)}
 #project-dialog .project-pagination .project-route-card{position:relative;display:block;isolation:isolate;aspect-ratio:1.85;min-height:0;padding:0;overflow:hidden;border:1px solid #ffffff25;border-radius:7px;background:#090b0b;text-align:left;color:var(--text);transition:border-color .5s,border-radius .8s var(--ease-out)}
 .project-route-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .95s var(--ease-out),filter .6s;filter:brightness(.8)}

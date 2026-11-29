@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const themes={
+    verdant:{base:'16,23,19',colors:[[69,120,88],[167,130,65]],accent:'215,187,125'},
     warrior:{base:'12,21,18',colors:[[58,130,106],[189,135,74]],accent:'203,164,105'},
     summer:{base:'18,14,25',colors:[[132,77,181],[59,151,172]],accent:'191,152,225'},
     tiger:{base:'25,12,15',colors:[[166,47,63],[87,111,129]],accent:'225,138,125'},
@@ -86,7 +87,7 @@
     entries.forEach((entry,i)=>{
       const r=entry.target.getBoundingClientRect();
       const d=line<r.top?r.top-line:line>r.bottom?line-r.bottom:0;
-      if(d<distance){best=i;distance=d;}
+      if(d<distance||(d===distance&&i===selected)){best=i;distance=d;}
     });
     select(best);
   }
@@ -99,6 +100,7 @@
     button.append(img,badge);track.append(button);
     const entry={target,kind,button,caption};entries.push(entry);
     button.addEventListener('click',()=>{
+      select(entries.indexOf(entry));
       const top=target.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-bar.offsetHeight-rail.offsetHeight-12;
       panel.scrollTo({top:Math.max(0,top),behavior:reduce.matches?'instant':'smooth'});
     });
@@ -116,12 +118,14 @@
     const project=projects[key],theme=themes[key];panel.dataset.projectTheme=key;
     panel.style.setProperty('--project-base',theme.base);panel.style.setProperty('--project-primary',theme.colors[0].join(','));panel.style.setProperty('--project-secondary',theme.colors[1].join(','));panel.style.setProperty('--project-accent',theme.accent);
     oldSprites=sprites;sprites=theme.colors.map(smokeSprite);changedAt=performance.now();
-    panel.querySelectorAll('#dialog-images > .artwork-frame').forEach((target,i)=>{
+    const addVideoEntries=()=>panel.querySelectorAll('.project-motion figure').forEach((target,i)=>addEntry(target,'video',i,`assets/${project.videos[i].poster}`,`VIDEO ${String(i+1).padStart(2,'0')} / ${String(project.videos.length).padStart(2,'0')}`,`Jump to video ${i+1} — ${project.videos[i].label}`));
+    if(project.showreelFirst)addVideoEntries();
+    panel.querySelectorAll('#dialog-images > :is(.artwork-frame,.paired-artwork)').forEach((target,i)=>{
       const label=project.imageLabels?.[i];
       const caption=label||`IMAGE ${String(i+1).padStart(2,'0')} / ${String(project.images.length).padStart(2,'0')}`;
       addEntry(target,'image',i,imagePath(project.images[i]),caption,`Jump to ${label||`image ${i+1}`} — ${project.title}`);
     });
-    panel.querySelectorAll('.project-motion figure').forEach((target,i)=>addEntry(target,'video',i,`assets/${project.videos[i].poster}`,`VIDEO ${String(i+1).padStart(2,'0')} / ${String(project.videos.length).padStart(2,'0')}`,`Jump to video ${i+1} — ${project.videos[i].label}`));
+    if(!project.showreelFirst)addVideoEntries();
     const scene=panel.querySelector('.project-scene');if(scene)addEntry(scene,'scene',0,imagePath(project.images[0]),'INTERACTIVE 3D',`Jump to interactive 3D — ${project.title}`);
     const links=panel.querySelectorAll('.project-pagination > a');navigationCard(links[0],previous,'previous');navigationCard(links[1],next,'next');
     select(0);requestAnimationFrame(()=>{measure();scheduleSelection();sync();});
