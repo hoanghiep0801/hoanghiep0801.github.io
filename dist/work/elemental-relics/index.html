@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="effects.css">
   <link rel="stylesheet" href="feedback.css?v=selected-cards-1">
-  <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="polish.css?v=cv-1">
   <link rel="stylesheet" href="project-experience.css?v=verdant-sentinel-2">
   <link rel="stylesheet" href="hero-reel.css?v=verdant-feature-1">
   <link rel="stylesheet" href="arcane-vanguard.css?v=verdant-feature-1">
@@ -42,7 +42,15 @@
       <a href="#about">ABOUT <sup>02</sup></a>
       <a href="#contact">CONTACT <sup>03</sup></a>
     </nav>
-    <a class="header-cv" href="assets/Do-Hoang-Hiep-CV.pdf" target="_blank" rel="noopener">DOWNLOAD CV <span aria-hidden="true">↗</span></a>
+    <details class="cv-menu">
+      <summary class="header-cv" aria-label="Download CV">
+        <span class="cv-menu-label">Download CV</span><span class="cv-menu-compact" aria-hidden="true">CV</span><span class="cv-menu-arrow" aria-hidden="true">▾</span>
+      </summary>
+      <div class="cv-menu-options">
+        <a href="assets/Do-Hoang-Hiep-CV.pdf?v=cv-1" hreflang="en" download="Do-Hoang-Hiep-CV-EN.pdf">English</a>
+        <a href="assets/Do-Hoang-Hiep-CV-VI.pdf" hreflang="vi" lang="vi" download="Do-Hoang-Hiep-CV-VI.pdf">Tiếng Việt</a>
+      </div>
+    </details>
   </header>
 
   <main id="top">
@@ -252,15 +260,37 @@
     <section id="about" class="about-section section-pad" aria-labelledby="about-title">
       <div class="section-kicker"><span>02 / THE ARTIST</span><span>BASED IN HANOI · VIETNAM</span></div>
       <div class="about-layout">
-        <div class="about-heading"><h2 id="about-title">BEHIND<br>THE <span class="outline-text">CHARACTER.</span></h2><a class="text-link" href="assets/Do-Hoang-Hiep-CV.pdf" target="_blank" rel="noopener">DOWNLOAD MY CV <span aria-hidden="true">↗</span></a></div>
-        <div class="about-copy"><p class="about-lead">I'm Hiep, a 3D character artist with 3+ years of experience bringing characters into game worlds.</p><p>My work spans realistic and stylized characters, from sculpting and modeling to PBR texturing, lighting, and real-time asset preparation. I enjoy the space where a strong silhouette, thoughtful materials, and small details make a character feel alive.</p><div class="experience-row"><span>SKRICE STUDIOS</span><div>3D Character Artist<br><span class="muted">2023 — Present</span></div></div><div class="experience-row"><span>FREELANCE</span><div>3D Artist<br><span class="muted">Games, film &amp; 3D printing</span></div></div><div class="tool-list" aria-label="Primary tools"><span>ZBRUSH</span><span>MAYA</span><span>SUBSTANCE PAINTER</span><span>MARMOSET TOOLBAG</span><span>UNITY</span></div></div>
+        <div class="about-heading">
+          <h2 id="about-title">BEHIND<br>THE <span class="outline-text">CHARACTER.</span></h2>
+          <div class="cv-links" role="group" aria-label="Download CV">
+            <a class="text-link" href="assets/Do-Hoang-Hiep-CV.pdf?v=cv-1" hreflang="en" download="Do-Hoang-Hiep-CV-EN.pdf">CV English <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="assets/Do-Hoang-Hiep-CV-VI.pdf" hreflang="vi" lang="vi" download="Do-Hoang-Hiep-CV-VI.pdf">CV tiếng Việt <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="about-lead">I'm Hiep, a 3D character artist with 4 years of experience bringing characters into game worlds.</p>
+          <p>My work spans realistic and stylized characters, from sculpting and modeling to PBR texturing, lighting, and real-time asset preparation. I enjoy the space where a strong silhouette, thoughtful materials, and small details make a character feel alive.</p>
+          <div class="experience-row"><span>VTC INTECOM</span><div>3D Modeling Specialist<br><span class="muted">Jun 2026 to present</span></div></div>
+          <div class="experience-row"><span>SKRICE STUDIOS</span><div>3D Character Artist<br><span class="muted">Apr 2023 to Jun 2026</span></div></div>
+          <div class="experience-row"><span>FREELANCE</span><div>3D Artist<br><span class="muted">Games, film &amp; 3D printing</span></div></div>
+          <div class="tool-list" aria-label="Primary tools"><span>ZBRUSH</span><span>MAYA</span><span>SUBSTANCE PAINTER</span><span>MARMOSET TOOLBAG</span><span>UNITY</span></div>
+        </div>
       </div>
     </section>
 
     <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title">
       <div class="section-kicker"><span>03 / NEXT CHAPTER</span><span class="availability"><span class="status-dot" aria-hidden="true"></span> OPEN TO OPPORTUNITIES</span></div>
       <div class="contact-heading-row"><h2 id="contact-title">LET'S BUILD<br><span class="outline-text">YOUR NEXT WORLD.</span></h2><a class="contact-arrow" href="mailto:hhiep.work@gmail.com" aria-label="Email Hoang Hiep">↗</a></div>
-      <div class="contact-bottom"><div><p>Have a role or a project in mind?</p><a class="email-link" href="mailto:hhiep.work@gmail.com">hhiep.work@gmail.com</a></div><div class="contact-links"><a href="https://www.artstation.com/hoang_hiep" target="_blank" rel="noopener">ARTSTATION ↗</a><a href="https://www.instagram.com/do_hoang_hiep/" target="_blank" rel="noopener">INSTAGRAM ↗</a><a href="assets/Do-Hoang-Hiep-CV.pdf" target="_blank" rel="noopener">RESUME ↗</a><button id="copy-email" type="button">COPY EMAIL ↗</button></div></div>
+      <div class="contact-bottom">
+        <div><p>Have a role or a project in mind?</p><a class="email-link" href="mailto:hhiep.work@gmail.com">hhiep.work@gmail.com</a></div>
+        <div class="contact-links">
+          <a href="https://www.artstation.com/hoang_hiep" target="_blank" rel="noopener">ARTSTATION ↗</a>
+          <a href="https://www.instagram.com/do_hoang_hiep/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+          <a href="assets/Do-Hoang-Hiep-CV.pdf?v=cv-1" hreflang="en" download="Do-Hoang-Hiep-CV-EN.pdf" aria-label="Download English CV">CV EN ↓</a>
+          <a href="assets/Do-Hoang-Hiep-CV-VI.pdf" hreflang="vi" lang="vi" download="Do-Hoang-Hiep-CV-VI.pdf" aria-label="Tải CV tiếng Việt">CV VI ↓</a>
+          <button id="copy-email" type="button">COPY EMAIL ↗</button>
+        </div>
+      </div>
     </section>
   </main>
 
